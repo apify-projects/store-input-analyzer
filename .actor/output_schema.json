@@ -1,0 +1,19 @@
+{
+	"actorOutputSchemaVersion": 1,
+	"title": "Input Analyzer output",
+	"description": "A single aggregated statistics object summarizing how often each input field and each field value occurred across the inputs of the provided runs. The same object is saved as the OUTPUT record in the default key-value store and pushed as one item to the default dataset.",
+	"properties": {
+		"analysis": {
+			"type": "string",
+			"title": "Input analysis (JSON)",
+			"description": "JSON object keyed by input field name (as found in the analyzed runs' INPUT records). Each field value is an object with counters `__total__` (number of inputs that contained the field), `__used__` (inputs where it was non-empty), `__empty__` (inputs where it was null, undefined, empty string or empty array), plus one key per distinct primitive value mapped to its occurrence count (integer-like keys are prefixed with a space to preserve sorting). Array items are counted individually; nested objects (and objects inside arrays) are analyzed recursively with the same structure. Value counts are sorted descending and limited to `maxRecordsPerField` per field. Fields listed in `fieldsOnlyCountPresent` only have the three counters.",
+			"template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+		},
+		"results": {
+			"type": "string",
+			"title": "Input analysis (dataset)",
+			"description": "Exactly one dataset item containing the same aggregated statistics object as the OUTPUT record: top-level keys are input field names, each mapping to `__total__`, `__used__`, `__empty__` counters and per-value occurrence counts (nested for object fields).",
+			"template": "{{links.apiDefaultDatasetUrl}}/items"
+		}
+	}
+}
