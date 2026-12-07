@@ -8,5 +8,6 @@
 		"templateId": "ts-crawlee-cheerio"
 	},
 	"readme": "./README.md",
+	"output": "./output_schema.json",
 	"dockerfile": "./Dockerfile"
 }
